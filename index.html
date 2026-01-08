@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉclairTech Pro | Expert en électricité</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+--blue:#1E90FF;--yellow:#FFD700;--orange:#FF8C00;
+--purple:#8A2BE2;--green:#32CD32;
+--dark:#111;--light:#F5F5F5;--white:#fff;
+--transition:.5s;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Montserrat,sans-serif;transition:var(--transition);}
+body{background:var(--light);color:#333;line-height:1.7;scroll-behavior:smooth;border-left:0;}
+
+/* HEADER */
+header{
+background:var(--dark);color:#fff;padding:15px 25px;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:1000;box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+header h1{font-size:1.8rem}
+nav{display:flex;gap:18px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger div{width:25px;height:3px;background:#fff}
+
+/* HERO */
+.hero{
+height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url("bc84b9d5-4c57-4ebc-85fd-897f57b31c8a.jpg") center/cover no-repeat;
+padding:0 20px;
+}
+.hero h2{font-size:2.2rem;margin-bottom:15px;}
+.hero p{max-width:650px;margin:auto;margin-bottom:25px;}
+.hero button{background:var(--orange);border:none;padding:12px 30px;border-radius:50px;color:#fff;font-size:1rem;cursor:pointer;}
+.hero button:hover{background:var(--yellow);color:#111;transform:scale(1.05);}
+
+/* SECTIONS */
+section{padding:60px 20px;}
+section h3{text-align:center;font-size:2rem;margin-bottom:30px;color:var(--dark);}
+
+/* ABOUT */
+.about{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.about img{width:100%;border-radius:15px;transition:0.5s;}
+.about img:hover{transform:scale(1.05);}
+.about p{line-height:1.8;font-size:1.05rem;color:#222}
+
+/* MATERIALS */
+.slider-container{max-width:1100px;margin:auto;overflow:hidden;padding:30px 0;}
+.slider{display:flex;gap:15px;transition:transform .5s ease;}
+.material{min-width:220px;background:#fff;padding:20px;border-radius:15px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.1);cursor:pointer;transition:0.3s;}
+.material i{font-size:2.5rem;color:var(--orange);margin-bottom:10px}
+.material:hover{transform:translateY(-5px)}
+
+/* ADVANTAGES */
+.advantages{background:linear-gradient(to right,var(--blue),var(--purple));color:#fff;padding:60px 20px;}
+.adv-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;}
+.adv{background:rgba(255,255,255,.1);padding:20px;border-radius:15px;text-align:center;cursor:pointer;transition:0.3s}
+.adv i{font-size:2rem;margin-bottom:10px}
+.adv:hover{transform:translateY(-5px)}
+
+/* SERVICES */
+.services-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;padding:30px 0;}
+.service{background:#fff;padding:20px;border-radius:15px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.1);cursor:pointer;transition:0.3s}
+.service i{font-size:2rem;color:var(--orange);margin-bottom:10px}
+.service:hover{transform:translateY(-5px)}
+
+/* SOCIAL ICONS */
+.social{background:#111;color:#fff;text-align:center;padding:40px 0;}
+.social-icons{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.social-icons a{width:55px;height:55px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:0.4s}
+.social-icons a:hover{background:var(--yellow);transform:scale(1.1)}
+
+/* CONTACT */
+.contact{padding:60px 20px;background:#f9f9f9;text-align:center;}
+.contact p{margin-bottom:10px;font-size:1.05rem;color:#111;}
+.contact form{max-width:450px;margin:auto;display:flex;flex-direction:column;gap:12px;}
+.contact input,.contact textarea{padding:12px;border-radius:8px;border:1px solid #ccc;font-size:1rem}
+.contact button{background:var(--orange);border:none;padding:14px;border-radius:50px;color:#fff;cursor:pointer;font-size:1rem}
+.contact button:hover{background:var(--yellow);color:#111;transform:scale(1.05)}
+
+/* FOOTER */
+footer{background:#000;color:#fff;text-align:center;padding:40px 20px;font-size:1rem;line-height:1.5}
+footer p{margin:5px 0}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;z-index:2000;transition:0.4s}
+.whatsapp-float:hover{transform:scale(1.2)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav{display:none;flex-direction:column}
+nav.active{display:flex;background:#000;position:absolute;top:60px;right:0;padding:10px;width:calc(100%);border-left:10px solid var(--orange)}
+.hamburger{display:flex}
+.about{grid-template-columns:1fr}
+.slider{gap:10px}
+.material{min-width:180px}
+.hero h2{font-size:1.6rem}
+.hero p{font-size:0.95rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ÉclairTech Pro</h1>
+<nav>
+<a href="#about">À propos</a>
+<a href="#materials">Matériaux</a>
+<a href="#advantages">Avantages</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+<a href="C:\Users\Samuel\Desktop\bossing\Acceuil.html">Demander un devis</a>
+<a href="C:\Users\Samuel\Desktop\bossing\contacts.html">Projets</a>
+</nav>
+<div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+</header>
+
+<section class="hero">
+<div>
+<h2>Expertise électrique & matériaux certifiés ⚡</h2>
+<p>Des équipements fiables et des solutions professionnelles pour des installations durables.</p>
+<button onclick="window.location.href=<a>'C:\Users\Samuel\Desktop\bossing\Acceuil.html'</a>">Demander un devis</button>
+</div>
+</section>
+
+<section id="about">
+<h3>À propos de nous</h3>
+<div class="about">
+<img src="C:\Users\Samuel\Desktop\bossing\img1\7bc58a48-d220-40d2-9131-6d8a71c740b7.jpg" alt="Électricité">
+<p>
+ÉclairTech Pro fournit des solutions électriques complètes, du matériel certifié jusqu'à l'installation. 
+Nos experts garantissent sécurité, efficacité et innovation pour vos projets résidentiels, commerciaux et industriels.
+Notre centre peut recevoir des stagiaires pour formation. Les techniciens couvrent tous les domaines de la construction.
+</p>
+</div>
+</section>
+
+<section id="materials">
+<h3>Nos matériaux électriques disponibles</h3>
+<div class="slider-container">
+<div class="slider">
+<div class="material"><i class="fas fa-bolt"></i><h4>Câbles électriques</h4></div>
+<div class="material"><i class="fas fa-plug"></i><h4>Prises & Interrupteurs</h4></div>
+<div class="material"><i class="fas fa-lightbulb"></i><h4>Éclairage LED</h4></div>
+<div class="material"><i class="fas fa-tools"></i><h4>Disjoncteurs</h4></div>
+<div class="material"><i class="fas fa-network-wired"></i><h4>Tableaux</h4></div>
+<div class="material"><i class="fas fa-solar-panel"></i><h4>Panneaux solaires</h4></div>
+</div>
+</section>
+
+<section class="advantages" id="advantages">
+<h3>Nos avantages</h3>
+<div class="adv-grid">
+<div class="adv"><i class="fas fa-shield-alt"></i><h4>Sécurité</h4></div>
+<div class="adv"><i class="fas fa-award"></i><h4>Qualité</h4></div>
+<div class="adv"><i class="fas fa-users"></i><h4>Experts</h4></div>
+<div class="adv"><i class="fas fa-clock"></i><h4>Disponibilité</h4></div>
+</div>
+</section>
+
+<section id="services">
+<h3>Nos Services</h3>
+<div class="services-grid">
+<div class="service"><i class="fas fa-bolt"></i><h4>Installation</h4></div>
+<div class="service"><i class="fas fa-tools"></i><h4>Maintenance</h4></div>
+<div class="service"><i class="fas fa-lightbulb"></i><h4>Éclairage</h4></div>
+<div class="service"><i class="fas fa-solar-panel"></i><h4>Énergies renouvelables</h4></div>
+</div>
+</section>
+
+<section class="social">
+<h3>Suivez-nous</h3>
+<div class="social-icons">
+<a href="https://wa.me/+243994922917" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a href="https://www.facebook.com/search/top?q=EclairTech%20Pro" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/explore/search/keyword/?q=EclairTech%20Pro" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.youtube.com/results?search_query=EclairTech+Pro" target="_blank"><i class="fab fa-youtube"></i></a>
+<a href="https://www.google.com/search?q=EclairTech+Pro" target="_blank"><i class="fab fa-google"></i></a>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h3>Contactez-nous</h3>
+<p>📞 +243 994 922 917 | ✉️ EclairTechPro@gmail.com</p>
+<form id="contactForm">
+<input type="text" id="name" placeholder="Nom" required>
+<input type="email" id="email" placeholder="Email" required>
+<textarea id="message" rows="4" placeholder="Votre message" required></textarea>
+<button type="submit">Envoyer</button>
+</form>
+</section>
+
+<footer>
+<p><h1>© 2026 ÉclairTech Pro</h1></p>
+<p>📞 +243 994 922 917 | ✉️ eclairtechpro@gmail.com</p>
+<p>📞 +243 978 575 894 | ✉️ joebyumanine@gmail.com</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/+243994922917" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("active");}
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+const form=document.getElementById("contactForm");
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value;
+alert(Merci ${name} ! Votre message a été reçu. Notre équipe ÉclairTech Pro vous répondra sous 24h.);
+form.reset();
+});
+</script>
+
+</body>
+</html>

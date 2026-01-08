@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demander un devis | ÉclairTech Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+--blue:#1E90FF;--yellow:#FFD700;--orange:#FF8C00;
+--purple:#8A2BE2;--green:#32CD32;
+--dark:#111;--light:#F5F5F5;--white:#fff;
+--transition:.5s;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Montserrat,sans-serif;transition:var(--transition);}
+body{background:var(--light);color:#333;line-height:1.7;scroll-behavior:smooth;}
+header{background:var(--dark);color:#fff;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;}
+header h1{font-size:1.8rem}
+nav{display:flex;gap:18px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger div{width:25px;height:3px;background:#fff}
+
+section{padding:60px 20px;text-align:center;}
+h2,h3{text-align:center;margin-bottom:30px;color:var(--dark);}
+form{max-width:500px;margin:auto;display:flex;flex-direction:column;gap:15px;}
+input,textarea,select{padding:12px;border-radius:8px;border:1px solid #ccc;font-size:1rem;width:100%;}
+button{background:var(--orange);border:none;padding:14px;border-radius:50px;color:#fff;font-size:1rem;cursor:pointer;}
+button:hover{background:var(--yellow);color:#111;transform:scale(1.05);}
+footer{background:#000;color:#fff;text-align:center;padding:40px 20px;font-size:1rem;line-height:1.5}
+
+@media(max-width:768px){
+nav{display:none;flex-direction:column}
+nav.active{display:flex;background:#000;position:absolute;top:60px;right:0;padding:10px;width:calc(100%);border-left:10px solid var(--orange)}
+.hamburger{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ÉclairTech Pro</h1>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="C:\Users\Samuel\Desktop\bossing\contacts.html">Projets</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+</header>
+
+<section>
+<h2>Demander un devis</h2>
+<p>Remplissez le formulaire ci-dessous pour recevoir votre devis personnalisé.</p>
+
+<form id="devisForm">
+<input type="text" id="clientName" placeholder="Nom complet" required>
+<input type="email" id="clientEmail" placeholder="Email" required>
+<input type="tel" id="clientPhone" placeholder="Téléphone" required>
+<select id="serviceType" required>
+<option value="">Sélectionnez le service</option>
+<option value="installation">Installation électrique</option>
+<option value="maintenance">Maintenance</option>
+<option value="eclairage">Éclairage LED</option>
+<option value="solaire">Énergie solaire</option>
+<option value="construction">Construction</option>
+</select>
+<textarea id="devisMessage" rows="5" placeholder="Détails du projet / Demande spécifique" required></textarea>
+<button type="submit">Envoyer la demande</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 ÉclairTech Pro — Créé par IR SAM Développement 🌐</p>
+<p>📞 +243 994 922 917 | ✉️ EclairTechPro@gmail.com</p>
+<p>📞 +243 991 610 648 | ✉️ Samuelbyumanine@gmail.com</p>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("active");}
+const devisForm=document.getElementById("devisForm");
+devisForm.addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("clientName").value;
+alert(Merci ${name} !\nVotre demande de devis a été envoyée.\nNous vous contacterons rapidement.);
+devisForm.reset();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets | ÉclairTech Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+--blue:#1E90FF;--orange:#FF8C00;--dark:#111;--light:#F5F5F5;
+--transition:.5s;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Montserrat,sans-serif;transition:var(--transition);}
+body{background:var(--light);color:#333;line-height:1.7;scroll-behavior:smooth;}
+header{background:var(--dark);color:#fff;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;}
+header h1{font-size:1.8rem}
+nav{display:flex;gap:18px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger div{width:25px;height:3px;background:#fff}
+
+section{padding:60px 20px;}
+h2,h3{text-align:center;margin-bottom:30px;color:var(--dark);}
+.projects-container{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+.project{background:#fff;padding:20px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.1);text-align:center;transition:0.3s;cursor:pointer;}
+.project img{width:100%;border-radius:10px;margin-bottom:15px;transition:0.5s}
+.project:hover{transform:translateY(-5px)}
+footer{background:#000;color:#fff;text-align:center;padding:40px 20px;font-size:1rem;line-height:1.5}
+
+@media(max-width:768px){
+nav{display:none;flex-direction:column}
+nav.active{display:flex;background:#000;position:absolute;top:60px;right:0;padding:10px;width:calc(100%);border-left:10px solid var(--orange)}
+.hamburger{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ÉclairTech Pro</h1>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="C:\Users\Samuel\Desktop\bossing\Acceuil.html">Demander un devis</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+</header>
+
+<section>
+<h2>Projets réalisés & futurs</h2>
+<div class="projects-container">
+<div class="project">
+<img src="projet1.jpg" alt="Projet 1">
+<h4>Installation électrique résidentielle</h4>
+<p>Installation complète pour un bâtiment résidentiel avec matériaux certifiés.</p>
+</div>
+<div class="project">
+<img src="projet2.jpg" alt="Projet 2">
+<h4>Maintenance industrielle</h4>
+<p>Maintenance et vérification des équipements électriques d'une usine.</p>
+</div>
+<div class="project">
+<img src="projet3.jpg" alt="Projet 3">
+<h4>Éclairage LED commercial</h4>
+<p>Optimisation de l'éclairage LED pour un centre commercial.</p>
+</div>
+<div class="project">
+<img src="projet4.jpg" alt="Projet 4">
+<h4>Panneaux solaires</h4>
+<p>Installation de panneaux solaires pour projet durable.</p>
+</div>
+<!-- Admin peut ajouter d'autres projets ici -->
+</div>
+</section>
+
+<footer>
+<p>© 2026 ÉclairTech Pro — Créé par IR SAM Développement 🌐</p>
+<p>📞 +243 994 922 917 | ✉️ EclairTechPro@gmail.com</p>
+<p>📞 +243 991 610 648 | ✉️ Samuelbyumanine@gmail.com</p>
+</footer>
+
+<script>
+function toggleMenu(){document.querySelector("nav").classList.toggle("active");}
+</script>
+
+</body>
+</html>
